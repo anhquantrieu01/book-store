@@ -1,0 +1,302 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+model User {
+  id       String  @id @default(cuid())
+  name     String?
+  email    String? @unique
+  password String?
+  role     Role    @unique @default(USER)
+
+  emailVerified DateTime?
+  image         String?
+  accounts      Account[]
+  sessions      Session[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders    Order[]
+  reviews   Review[]
+  wishlist  Wishlist[]
+  addresses Address[]
+  cart      Cart?
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model Author {
+  id   String  @id @default(cuid())
+  name String
+  bio  String?
+
+  books Book[]
+}
+
+model Category {
+  id   String @id @default(cuid())
+  name String
+  slug String @unique
+
+  books Book[]
+}
+
+model Book {
+  id String @id @default(cuid())
+
+  title       String
+  slug        String  @unique
+  description String?
+
+  price     Float
+  salePrice Float?
+
+  isbn String?
+
+  language String?
+
+  stock Int
+
+  authorId   String
+  categoryId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  author   Author   @relation(fields: [authorId], references: [id])
+  category Category @relation(fields: [categoryId], references: [id])
+
+  images     BookImage[]
+  reviews    Review[]
+  orderItems OrderItem[]
+  cartItems  CartItem[]
+  wishlist   Wishlist[]
+  flashItems FlashSaleItem[]
+}
+
+model BookImage {
+  id  String @id @default(cuid())
+  url String
+
+  bookId String
+  book   Book   @relation(fields: [bookId], references: [id])
+}
+
+model Review {
+  id String @id @default(cuid())
+
+  rating  Int
+  comment String?
+
+  userId String
+  bookId String
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  book Book @relation(fields: [bookId], references: [id])
+
+  @@unique([userId, bookId])
+}
+
+model Cart {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  createdAt DateTime @default(now())
+
+  user  User       @relation(fields: [userId], references: [id])
+  items CartItem[]
+}
+
+model CartItem {
+  id String @id @default(cuid())
+
+  cartId   String
+  bookId   String
+  quantity Int
+
+  cart Cart @relation(fields: [cartId], references: [id])
+  book Book @relation(fields: [bookId], references: [id])
+
+  @@unique([cartId, bookId])
+}
+
+model Wishlist {
+  id String @id @default(cuid())
+
+  userId String
+  bookId String
+
+  user User @relation(fields: [userId], references: [id])
+  book Book @relation(fields: [bookId], references: [id])
+
+  @@unique([userId, bookId])
+}
+
+model Address {
+  id String @id @default(cuid())
+
+  userId   String
+  fullName String
+  phone    String
+
+  province String
+  district String
+  ward     String
+
+  detail String
+
+  user User @relation(fields: [userId], references: [id])
+
+  orders Order[]
+}
+
+model Order {
+  id String @id @default(cuid())
+
+  userId     String
+  addressId  String
+  couponId   String?
+  status     OrderStatus @default(PENDING)
+  totalPrice Float
+
+  createdAt DateTime @default(now())
+
+  user    User        @relation(fields: [userId], references: [id])
+  address Address     @relation(fields: [addressId], references: [id])
+  coupon  Coupon?     @relation(fields: [couponId], references: [id])
+  items   OrderItem[]
+  payment Payment?
+}
+
+model OrderItem {
+  id String @id @default(cuid())
+
+  orderId String
+  bookId  String
+
+  price    Float
+  quantity Int
+
+  order Order @relation(fields: [orderId], references: [id])
+  book  Book  @relation(fields: [bookId], references: [id])
+}
+
+model Payment {
+  id String @id @default(cuid())
+
+  orderId String        @unique
+  method  String
+  status  PaymentStatus
+
+  createdAt DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id])
+}
+
+model Coupon {
+  id String @id @default(cuid())
+
+  code     String @unique
+  discount Int
+
+  startAt DateTime
+  endAt   DateTime
+
+  maxUse    Int?
+  usedCount Int  @default(0)
+
+  orders Order[]
+}
+
+model FlashSale {
+  id String @id @default(cuid())
+
+  name     String
+  discount Int
+
+  startAt DateTime
+  endAt   DateTime
+
+  items FlashSaleItem[]
+}
+
+model FlashSaleItem {
+  id String @id @default(cuid())
+
+  flashSaleId String
+  bookId      String
+
+  flashSale FlashSale @relation(fields: [flashSaleId], references: [id])
+  book      Book      @relation(fields: [bookId], references: [id])
+
+  @@unique([flashSaleId, bookId])
+}
