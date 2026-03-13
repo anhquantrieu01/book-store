@@ -27,18 +27,27 @@ export type AggregateBookImage = {
 export type BookImageMinAggregateOutputType = {
   id: string | null
   url: string | null
+  publicId: string | null
+  alt: string | null
+  isCover: boolean | null
   bookId: string | null
 }
 
 export type BookImageMaxAggregateOutputType = {
   id: string | null
   url: string | null
+  publicId: string | null
+  alt: string | null
+  isCover: boolean | null
   bookId: string | null
 }
 
 export type BookImageCountAggregateOutputType = {
   id: number
   url: number
+  publicId: number
+  alt: number
+  isCover: number
   bookId: number
   _all: number
 }
@@ -47,18 +56,27 @@ export type BookImageCountAggregateOutputType = {
 export type BookImageMinAggregateInputType = {
   id?: true
   url?: true
+  publicId?: true
+  alt?: true
+  isCover?: true
   bookId?: true
 }
 
 export type BookImageMaxAggregateInputType = {
   id?: true
   url?: true
+  publicId?: true
+  alt?: true
+  isCover?: true
   bookId?: true
 }
 
 export type BookImageCountAggregateInputType = {
   id?: true
   url?: true
+  publicId?: true
+  alt?: true
+  isCover?: true
   bookId?: true
   _all?: true
 }
@@ -138,6 +156,9 @@ export type BookImageGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
 export type BookImageGroupByOutputType = {
   id: string
   url: string
+  publicId: string
+  alt: string | null
+  isCover: boolean
   bookId: string
   _count: BookImageCountAggregateOutputType | null
   _min: BookImageMinAggregateOutputType | null
@@ -165,6 +186,9 @@ export type BookImageWhereInput = {
   NOT?: Prisma.BookImageWhereInput | Prisma.BookImageWhereInput[]
   id?: Prisma.StringFilter<"BookImage"> | string
   url?: Prisma.StringFilter<"BookImage"> | string
+  publicId?: Prisma.StringFilter<"BookImage"> | string
+  alt?: Prisma.StringNullableFilter<"BookImage"> | string | null
+  isCover?: Prisma.BoolFilter<"BookImage"> | boolean
   bookId?: Prisma.StringFilter<"BookImage"> | string
   book?: Prisma.XOR<Prisma.BookScalarRelationFilter, Prisma.BookWhereInput>
 }
@@ -172,6 +196,9 @@ export type BookImageWhereInput = {
 export type BookImageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  publicId?: Prisma.SortOrder
+  alt?: Prisma.SortOrderInput | Prisma.SortOrder
+  isCover?: Prisma.SortOrder
   bookId?: Prisma.SortOrder
   book?: Prisma.BookOrderByWithRelationInput
 }
@@ -182,6 +209,9 @@ export type BookImageWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.BookImageWhereInput[]
   NOT?: Prisma.BookImageWhereInput | Prisma.BookImageWhereInput[]
   url?: Prisma.StringFilter<"BookImage"> | string
+  publicId?: Prisma.StringFilter<"BookImage"> | string
+  alt?: Prisma.StringNullableFilter<"BookImage"> | string | null
+  isCover?: Prisma.BoolFilter<"BookImage"> | boolean
   bookId?: Prisma.StringFilter<"BookImage"> | string
   book?: Prisma.XOR<Prisma.BookScalarRelationFilter, Prisma.BookWhereInput>
 }, "id">
@@ -189,6 +219,9 @@ export type BookImageWhereUniqueInput = Prisma.AtLeast<{
 export type BookImageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  publicId?: Prisma.SortOrder
+  alt?: Prisma.SortOrderInput | Prisma.SortOrder
+  isCover?: Prisma.SortOrder
   bookId?: Prisma.SortOrder
   _count?: Prisma.BookImageCountOrderByAggregateInput
   _max?: Prisma.BookImageMaxOrderByAggregateInput
@@ -201,47 +234,71 @@ export type BookImageScalarWhereWithAggregatesInput = {
   NOT?: Prisma.BookImageScalarWhereWithAggregatesInput | Prisma.BookImageScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"BookImage"> | string
   url?: Prisma.StringWithAggregatesFilter<"BookImage"> | string
+  publicId?: Prisma.StringWithAggregatesFilter<"BookImage"> | string
+  alt?: Prisma.StringNullableWithAggregatesFilter<"BookImage"> | string | null
+  isCover?: Prisma.BoolWithAggregatesFilter<"BookImage"> | boolean
   bookId?: Prisma.StringWithAggregatesFilter<"BookImage"> | string
 }
 
 export type BookImageCreateInput = {
   id?: string
   url: string
+  publicId: string
+  alt?: string | null
+  isCover?: boolean
   book: Prisma.BookCreateNestedOneWithoutImagesInput
 }
 
 export type BookImageUncheckedCreateInput = {
   id?: string
   url: string
+  publicId: string
+  alt?: string | null
+  isCover?: boolean
   bookId: string
 }
 
 export type BookImageUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isCover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   book?: Prisma.BookUpdateOneRequiredWithoutImagesNestedInput
 }
 
 export type BookImageUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isCover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bookId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type BookImageCreateManyInput = {
   id?: string
   url: string
+  publicId: string
+  alt?: string | null
+  isCover?: boolean
   bookId: string
 }
 
 export type BookImageUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isCover?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BookImageUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isCover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   bookId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -258,18 +315,27 @@ export type BookImageOrderByRelationAggregateInput = {
 export type BookImageCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  publicId?: Prisma.SortOrder
+  alt?: Prisma.SortOrder
+  isCover?: Prisma.SortOrder
   bookId?: Prisma.SortOrder
 }
 
 export type BookImageMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  publicId?: Prisma.SortOrder
+  alt?: Prisma.SortOrder
+  isCover?: Prisma.SortOrder
   bookId?: Prisma.SortOrder
 }
 
 export type BookImageMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  publicId?: Prisma.SortOrder
+  alt?: Prisma.SortOrder
+  isCover?: Prisma.SortOrder
   bookId?: Prisma.SortOrder
 }
 
@@ -315,14 +381,24 @@ export type BookImageUncheckedUpdateManyWithoutBookNestedInput = {
   deleteMany?: Prisma.BookImageScalarWhereInput | Prisma.BookImageScalarWhereInput[]
 }
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type BookImageCreateWithoutBookInput = {
   id?: string
   url: string
+  publicId: string
+  alt?: string | null
+  isCover?: boolean
 }
 
 export type BookImageUncheckedCreateWithoutBookInput = {
   id?: string
   url: string
+  publicId: string
+  alt?: string | null
+  isCover?: boolean
 }
 
 export type BookImageCreateOrConnectWithoutBookInput = {
@@ -357,27 +433,42 @@ export type BookImageScalarWhereInput = {
   NOT?: Prisma.BookImageScalarWhereInput | Prisma.BookImageScalarWhereInput[]
   id?: Prisma.StringFilter<"BookImage"> | string
   url?: Prisma.StringFilter<"BookImage"> | string
+  publicId?: Prisma.StringFilter<"BookImage"> | string
+  alt?: Prisma.StringNullableFilter<"BookImage"> | string | null
+  isCover?: Prisma.BoolFilter<"BookImage"> | boolean
   bookId?: Prisma.StringFilter<"BookImage"> | string
 }
 
 export type BookImageCreateManyBookInput = {
   id?: string
   url: string
+  publicId: string
+  alt?: string | null
+  isCover?: boolean
 }
 
 export type BookImageUpdateWithoutBookInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isCover?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BookImageUncheckedUpdateWithoutBookInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isCover?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BookImageUncheckedUpdateManyWithoutBookInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isCover?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -385,6 +476,9 @@ export type BookImageUncheckedUpdateManyWithoutBookInput = {
 export type BookImageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   url?: boolean
+  publicId?: boolean
+  alt?: boolean
+  isCover?: boolean
   bookId?: boolean
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookImage"]>
@@ -392,6 +486,9 @@ export type BookImageSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type BookImageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   url?: boolean
+  publicId?: boolean
+  alt?: boolean
+  isCover?: boolean
   bookId?: boolean
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookImage"]>
@@ -399,6 +496,9 @@ export type BookImageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type BookImageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   url?: boolean
+  publicId?: boolean
+  alt?: boolean
+  isCover?: boolean
   bookId?: boolean
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookImage"]>
@@ -406,10 +506,13 @@ export type BookImageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type BookImageSelectScalar = {
   id?: boolean
   url?: boolean
+  publicId?: boolean
+  alt?: boolean
+  isCover?: boolean
   bookId?: boolean
 }
 
-export type BookImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "url" | "bookId", ExtArgs["result"]["bookImage"]>
+export type BookImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "url" | "publicId" | "alt" | "isCover" | "bookId", ExtArgs["result"]["bookImage"]>
 export type BookImageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
 }
@@ -428,6 +531,9 @@ export type $BookImagePayload<ExtArgs extends runtime.Types.Extensions.InternalA
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     url: string
+    publicId: string
+    alt: string | null
+    isCover: boolean
     bookId: string
   }, ExtArgs["result"]["bookImage"]>
   composites: {}
@@ -855,6 +961,9 @@ export interface Prisma__BookImageClient<T, Null = never, ExtArgs extends runtim
 export interface BookImageFieldRefs {
   readonly id: Prisma.FieldRef<"BookImage", 'String'>
   readonly url: Prisma.FieldRef<"BookImage", 'String'>
+  readonly publicId: Prisma.FieldRef<"BookImage", 'String'>
+  readonly alt: Prisma.FieldRef<"BookImage", 'String'>
+  readonly isCover: Prisma.FieldRef<"BookImage", 'Boolean'>
   readonly bookId: Prisma.FieldRef<"BookImage", 'String'>
 }
     

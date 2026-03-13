@@ -145,7 +145,8 @@ export type VerificationTokenScalarFieldEnum = (typeof VerificationTokenScalarFi
 export const AuthorScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  bio: 'bio'
+  bio: 'bio',
+  slug: 'slug'
 } as const
 
 export type AuthorScalarFieldEnum = (typeof AuthorScalarFieldEnum)[keyof typeof AuthorScalarFieldEnum]
@@ -154,7 +155,8 @@ export type AuthorScalarFieldEnum = (typeof AuthorScalarFieldEnum)[keyof typeof 
 export const CategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  slug: 'slug'
+  slug: 'slug',
+  parentId: 'parentId'
 } as const
 
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
@@ -168,6 +170,7 @@ export const BookScalarFieldEnum = {
   price: 'price',
   salePrice: 'salePrice',
   isbn: 'isbn',
+  sold: 'sold',
   language: 'language',
   stock: 'stock',
   authorId: 'authorId',
@@ -182,6 +185,9 @@ export type BookScalarFieldEnum = (typeof BookScalarFieldEnum)[keyof typeof Book
 export const BookImageScalarFieldEnum = {
   id: 'id',
   url: 'url',
+  publicId: 'publicId',
+  alt: 'alt',
+  isCover: 'isCover',
   bookId: 'bookId'
 } as const
 

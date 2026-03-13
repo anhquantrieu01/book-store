@@ -29,12 +29,14 @@ export type AggregateBook = {
 export type BookAvgAggregateOutputType = {
   price: number | null
   salePrice: number | null
+  sold: number | null
   stock: number | null
 }
 
 export type BookSumAggregateOutputType = {
   price: number | null
   salePrice: number | null
+  sold: number | null
   stock: number | null
 }
 
@@ -46,6 +48,7 @@ export type BookMinAggregateOutputType = {
   price: number | null
   salePrice: number | null
   isbn: string | null
+  sold: number | null
   language: string | null
   stock: number | null
   authorId: string | null
@@ -62,6 +65,7 @@ export type BookMaxAggregateOutputType = {
   price: number | null
   salePrice: number | null
   isbn: string | null
+  sold: number | null
   language: string | null
   stock: number | null
   authorId: string | null
@@ -78,6 +82,7 @@ export type BookCountAggregateOutputType = {
   price: number
   salePrice: number
   isbn: number
+  sold: number
   language: number
   stock: number
   authorId: number
@@ -91,12 +96,14 @@ export type BookCountAggregateOutputType = {
 export type BookAvgAggregateInputType = {
   price?: true
   salePrice?: true
+  sold?: true
   stock?: true
 }
 
 export type BookSumAggregateInputType = {
   price?: true
   salePrice?: true
+  sold?: true
   stock?: true
 }
 
@@ -108,6 +115,7 @@ export type BookMinAggregateInputType = {
   price?: true
   salePrice?: true
   isbn?: true
+  sold?: true
   language?: true
   stock?: true
   authorId?: true
@@ -124,6 +132,7 @@ export type BookMaxAggregateInputType = {
   price?: true
   salePrice?: true
   isbn?: true
+  sold?: true
   language?: true
   stock?: true
   authorId?: true
@@ -140,6 +149,7 @@ export type BookCountAggregateInputType = {
   price?: true
   salePrice?: true
   isbn?: true
+  sold?: true
   language?: true
   stock?: true
   authorId?: true
@@ -243,6 +253,7 @@ export type BookGroupByOutputType = {
   price: number
   salePrice: number | null
   isbn: string | null
+  sold: number
   language: string | null
   stock: number
   authorId: string
@@ -282,6 +293,7 @@ export type BookWhereInput = {
   price?: Prisma.FloatFilter<"Book"> | number
   salePrice?: Prisma.FloatNullableFilter<"Book"> | number | null
   isbn?: Prisma.StringNullableFilter<"Book"> | string | null
+  sold?: Prisma.IntFilter<"Book"> | number
   language?: Prisma.StringNullableFilter<"Book"> | string | null
   stock?: Prisma.IntFilter<"Book"> | number
   authorId?: Prisma.StringFilter<"Book"> | string
@@ -306,6 +318,7 @@ export type BookOrderByWithRelationInput = {
   price?: Prisma.SortOrder
   salePrice?: Prisma.SortOrderInput | Prisma.SortOrder
   isbn?: Prisma.SortOrderInput | Prisma.SortOrder
+  sold?: Prisma.SortOrder
   language?: Prisma.SortOrderInput | Prisma.SortOrder
   stock?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
@@ -333,6 +346,7 @@ export type BookWhereUniqueInput = Prisma.AtLeast<{
   price?: Prisma.FloatFilter<"Book"> | number
   salePrice?: Prisma.FloatNullableFilter<"Book"> | number | null
   isbn?: Prisma.StringNullableFilter<"Book"> | string | null
+  sold?: Prisma.IntFilter<"Book"> | number
   language?: Prisma.StringNullableFilter<"Book"> | string | null
   stock?: Prisma.IntFilter<"Book"> | number
   authorId?: Prisma.StringFilter<"Book"> | string
@@ -357,6 +371,7 @@ export type BookOrderByWithAggregationInput = {
   price?: Prisma.SortOrder
   salePrice?: Prisma.SortOrderInput | Prisma.SortOrder
   isbn?: Prisma.SortOrderInput | Prisma.SortOrder
+  sold?: Prisma.SortOrder
   language?: Prisma.SortOrderInput | Prisma.SortOrder
   stock?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
@@ -381,6 +396,7 @@ export type BookScalarWhereWithAggregatesInput = {
   price?: Prisma.FloatWithAggregatesFilter<"Book"> | number
   salePrice?: Prisma.FloatNullableWithAggregatesFilter<"Book"> | number | null
   isbn?: Prisma.StringNullableWithAggregatesFilter<"Book"> | string | null
+  sold?: Prisma.IntWithAggregatesFilter<"Book"> | number
   language?: Prisma.StringNullableWithAggregatesFilter<"Book"> | string | null
   stock?: Prisma.IntWithAggregatesFilter<"Book"> | number
   authorId?: Prisma.StringWithAggregatesFilter<"Book"> | string
@@ -397,6 +413,7 @@ export type BookCreateInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   createdAt?: Date | string
@@ -419,6 +436,7 @@ export type BookUncheckedCreateInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   authorId: string
@@ -441,6 +459,7 @@ export type BookUpdateInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -463,6 +482,7 @@ export type BookUncheckedUpdateInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -485,6 +505,7 @@ export type BookCreateManyInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   authorId: string
@@ -501,6 +522,7 @@ export type BookUpdateManyMutationInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -515,6 +537,7 @@ export type BookUncheckedUpdateManyInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -541,6 +564,7 @@ export type BookCountOrderByAggregateInput = {
   price?: Prisma.SortOrder
   salePrice?: Prisma.SortOrder
   isbn?: Prisma.SortOrder
+  sold?: Prisma.SortOrder
   language?: Prisma.SortOrder
   stock?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
@@ -552,6 +576,7 @@ export type BookCountOrderByAggregateInput = {
 export type BookAvgOrderByAggregateInput = {
   price?: Prisma.SortOrder
   salePrice?: Prisma.SortOrder
+  sold?: Prisma.SortOrder
   stock?: Prisma.SortOrder
 }
 
@@ -563,6 +588,7 @@ export type BookMaxOrderByAggregateInput = {
   price?: Prisma.SortOrder
   salePrice?: Prisma.SortOrder
   isbn?: Prisma.SortOrder
+  sold?: Prisma.SortOrder
   language?: Prisma.SortOrder
   stock?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
@@ -579,6 +605,7 @@ export type BookMinOrderByAggregateInput = {
   price?: Prisma.SortOrder
   salePrice?: Prisma.SortOrder
   isbn?: Prisma.SortOrder
+  sold?: Prisma.SortOrder
   language?: Prisma.SortOrder
   stock?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
@@ -590,6 +617,7 @@ export type BookMinOrderByAggregateInput = {
 export type BookSumOrderByAggregateInput = {
   price?: Prisma.SortOrder
   salePrice?: Prisma.SortOrder
+  sold?: Prisma.SortOrder
   stock?: Prisma.SortOrder
 }
 
@@ -798,6 +826,7 @@ export type BookCreateWithoutAuthorInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   createdAt?: Date | string
@@ -819,6 +848,7 @@ export type BookUncheckedCreateWithoutAuthorInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   categoryId: string
@@ -869,6 +899,7 @@ export type BookScalarWhereInput = {
   price?: Prisma.FloatFilter<"Book"> | number
   salePrice?: Prisma.FloatNullableFilter<"Book"> | number | null
   isbn?: Prisma.StringNullableFilter<"Book"> | string | null
+  sold?: Prisma.IntFilter<"Book"> | number
   language?: Prisma.StringNullableFilter<"Book"> | string | null
   stock?: Prisma.IntFilter<"Book"> | number
   authorId?: Prisma.StringFilter<"Book"> | string
@@ -885,6 +916,7 @@ export type BookCreateWithoutCategoryInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   createdAt?: Date | string
@@ -906,6 +938,7 @@ export type BookUncheckedCreateWithoutCategoryInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   authorId: string
@@ -953,6 +986,7 @@ export type BookCreateWithoutImagesInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   createdAt?: Date | string
@@ -974,6 +1008,7 @@ export type BookUncheckedCreateWithoutImagesInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   authorId: string
@@ -1011,6 +1046,7 @@ export type BookUpdateWithoutImagesInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1032,6 +1068,7 @@ export type BookUncheckedUpdateWithoutImagesInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1053,6 +1090,7 @@ export type BookCreateWithoutReviewsInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   createdAt?: Date | string
@@ -1074,6 +1112,7 @@ export type BookUncheckedCreateWithoutReviewsInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   authorId: string
@@ -1111,6 +1150,7 @@ export type BookUpdateWithoutReviewsInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1132,6 +1172,7 @@ export type BookUncheckedUpdateWithoutReviewsInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1153,6 +1194,7 @@ export type BookCreateWithoutCartItemsInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   createdAt?: Date | string
@@ -1174,6 +1216,7 @@ export type BookUncheckedCreateWithoutCartItemsInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   authorId: string
@@ -1211,6 +1254,7 @@ export type BookUpdateWithoutCartItemsInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1232,6 +1276,7 @@ export type BookUncheckedUpdateWithoutCartItemsInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1253,6 +1298,7 @@ export type BookCreateWithoutWishlistInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   createdAt?: Date | string
@@ -1274,6 +1320,7 @@ export type BookUncheckedCreateWithoutWishlistInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   authorId: string
@@ -1311,6 +1358,7 @@ export type BookUpdateWithoutWishlistInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1332,6 +1380,7 @@ export type BookUncheckedUpdateWithoutWishlistInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1353,6 +1402,7 @@ export type BookCreateWithoutOrderItemsInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   createdAt?: Date | string
@@ -1374,6 +1424,7 @@ export type BookUncheckedCreateWithoutOrderItemsInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   authorId: string
@@ -1411,6 +1462,7 @@ export type BookUpdateWithoutOrderItemsInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1432,6 +1484,7 @@ export type BookUncheckedUpdateWithoutOrderItemsInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1453,6 +1506,7 @@ export type BookCreateWithoutFlashItemsInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   createdAt?: Date | string
@@ -1474,6 +1528,7 @@ export type BookUncheckedCreateWithoutFlashItemsInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   authorId: string
@@ -1511,6 +1566,7 @@ export type BookUpdateWithoutFlashItemsInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1532,6 +1588,7 @@ export type BookUncheckedUpdateWithoutFlashItemsInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1553,6 +1610,7 @@ export type BookCreateManyAuthorInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   categoryId: string
@@ -1568,6 +1626,7 @@ export type BookUpdateWithoutAuthorInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1589,6 +1648,7 @@ export type BookUncheckedUpdateWithoutAuthorInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1610,6 +1670,7 @@ export type BookUncheckedUpdateManyWithoutAuthorInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1625,6 +1686,7 @@ export type BookCreateManyCategoryInput = {
   price: number
   salePrice?: number | null
   isbn?: string | null
+  sold?: number
   language?: string | null
   stock: number
   authorId: string
@@ -1640,6 +1702,7 @@ export type BookUpdateWithoutCategoryInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1661,6 +1724,7 @@ export type BookUncheckedUpdateWithoutCategoryInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1682,6 +1746,7 @@ export type BookUncheckedUpdateManyWithoutCategoryInput = {
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   salePrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sold?: Prisma.IntFieldUpdateOperationsInput | number
   language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1773,6 +1838,7 @@ export type BookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   price?: boolean
   salePrice?: boolean
   isbn?: boolean
+  sold?: boolean
   language?: boolean
   stock?: boolean
   authorId?: boolean
@@ -1798,6 +1864,7 @@ export type BookSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   price?: boolean
   salePrice?: boolean
   isbn?: boolean
+  sold?: boolean
   language?: boolean
   stock?: boolean
   authorId?: boolean
@@ -1816,6 +1883,7 @@ export type BookSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   price?: boolean
   salePrice?: boolean
   isbn?: boolean
+  sold?: boolean
   language?: boolean
   stock?: boolean
   authorId?: boolean
@@ -1834,6 +1902,7 @@ export type BookSelectScalar = {
   price?: boolean
   salePrice?: boolean
   isbn?: boolean
+  sold?: boolean
   language?: boolean
   stock?: boolean
   authorId?: boolean
@@ -1842,7 +1911,7 @@ export type BookSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BookOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "description" | "price" | "salePrice" | "isbn" | "language" | "stock" | "authorId" | "categoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["book"]>
+export type BookOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "description" | "price" | "salePrice" | "isbn" | "sold" | "language" | "stock" | "authorId" | "categoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["book"]>
 export type BookInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
@@ -1883,6 +1952,7 @@ export type $BookPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     price: number
     salePrice: number | null
     isbn: string | null
+    sold: number
     language: string | null
     stock: number
     authorId: string
@@ -2327,6 +2397,7 @@ export interface BookFieldRefs {
   readonly price: Prisma.FieldRef<"Book", 'Float'>
   readonly salePrice: Prisma.FieldRef<"Book", 'Float'>
   readonly isbn: Prisma.FieldRef<"Book", 'String'>
+  readonly sold: Prisma.FieldRef<"Book", 'Int'>
   readonly language: Prisma.FieldRef<"Book", 'String'>
   readonly stock: Prisma.FieldRef<"Book", 'Int'>
   readonly authorId: Prisma.FieldRef<"Book", 'String'>

@@ -37,7 +37,7 @@ model User {
   name     String?
   email    String? @unique
   password String?
-  role     Role    @unique @default(USER)
+  role     Role    @default(USER)
 
   emailVerified DateTime?
   image         String?
@@ -94,19 +94,22 @@ model VerificationToken {
 }
 
 model Author {
-  id   String  @id @default(cuid())
-  name String
-  bio  String?
-
+  id    String  @id @default(cuid())
+  name  String
+  bio   String?
+  slug  String  @unique
   books Book[]
 }
 
 model Category {
-  id   String @id @default(cuid())
-  name String
-  slug String @unique
+  id       String  @id @default(cuid())
+  name     String
+  slug     String  @unique
+  parentId String?
 
-  books Book[]
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryTree")
+  books    Book[]
 }
 
 model Book {
@@ -120,7 +123,7 @@ model Book {
   salePrice Float?
 
   isbn String?
-
+  sold  Int @default(0)
   language String?
 
   stock Int
@@ -140,14 +143,21 @@ model Book {
   cartItems  CartItem[]
   wishlist   Wishlist[]
   flashItems FlashSaleItem[]
+
+  @@index([categoryId])
+  @@index([authorId])
+  @@index([price])
+  @@index([createdAt])
 }
 
 model BookImage {
-  id  String @id @default(cuid())
-  url String
-
-  bookId String
-  book   Book   @relation(fields: [bookId], references: [id])
+  id       String  @id @default(cuid())
+  url      String
+  publicId String
+  alt      String?
+  isCover  Boolean @default(false)
+  bookId   String
+  book     Book    @relation(fields: [bookId], references: [id])
 }
 
 model Review {
